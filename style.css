@@ -1,0 +1,578 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#050816;
+    color:white;
+    overflow-x:hidden;
+}
+
+header{
+    position:fixed;
+    width:100%;
+    top:0;
+    z-index:1000;
+    background:rgba(0,0,0,0.5);
+    backdrop-filter:blur(10px);
+}
+
+nav{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 10%;
+}
+
+.logo{
+    font-size:2rem;
+    font-weight:800;
+}
+
+.logo span{
+    color:#00f7ff;
+}
+
+nav ul{
+    display:flex;
+    list-style:none;
+    gap:30px;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    transition:0.3s;
+}
+
+nav a:hover{
+    color:#00f7ff;
+}
+
+.hero{
+    height:100vh;
+    background:url('https://images.unsplash.com/photo-1568901346375-23c9450c58cd?q=80&w=1974&auto=format&fit=crop') center/cover;
+    position:relative;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+}
+
+.overlay{
+    position:absolute;
+    inset:0;
+    background:rgba(0,0,0,0.7);
+}
+
+.hero-content{
+    position:relative;
+    z-index:2;
+    width:70%;
+}
+
+.hero-content h2{
+    font-size:5rem;
+    margin-bottom:20px;
+    text-shadow:0 0 20px #00f7ff;
+}
+
+.hero-content p{
+    font-size:1.2rem;
+    line-height:1.8;
+    margin-bottom:30px;
+}
+
+button{
+    padding:15px 35px;
+    border:none;
+    border-radius:50px;
+    background:#00f7ff;
+    color:black;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.1);
+    box-shadow:0 0 20px #00f7ff;
+}
+
+.about,
+.menu,
+.game-section,
+.best-seller{
+    padding:100px 10%;
+}
+
+.about-container{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:40px;
+}
+
+.about h2,
+.menu h2,
+.game-section h2,
+.best-seller h2{
+    font-size:3rem;
+    margin-bottom:30px;
+    color:#00f7ff;
+}
+
+.about p,
+.best-card p{
+    line-height:1.8;
+}
+
+.best-grid,
+.menu-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:30px;
+}
+
+.best-card,
+.card{
+    background:rgba(255,255,255,0.05);
+    border:1px solid rgba(255,255,255,0.1);
+    border-radius:20px;
+    padding:30px;
+    transition:0.3s;
+}
+
+.best-card:hover,
+.card:hover{
+    transform:translateY(-10px);
+    box-shadow:0 0 20px #00f7ff;
+}
+
+.card h3,
+.best-card h3{
+    margin-bottom:15px;
+}
+
+.card p{
+    margin-bottom:20px;
+    line-height:1.6;
+}
+
+.card span{
+    font-size:1.3rem;
+    color:#00f7ff;
+    font-weight:bold;
+}
+
+.game-section{
+    text-align:center;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    padding:60px 20px;
+    width:100%;
+}
+
+.game-ui{
+    display:flex;
+    justify-content:center;
+    gap:40px;
+    margin:15px 0;
+    font-size:1.3rem;
+}
+
+.game-container{
+    display:flex;
+    gap:40px;
+    align-items:flex-start;
+    justify-content:center;
+    margin:40px 0;
+    flex-wrap:wrap;
+}
+
+.game-instructions{
+    background:rgba(0,247,255,0.05);
+    border:2px solid #00f7ff;
+    border-radius:15px;
+    padding:30px;
+    min-width:280px;
+    flex-shrink:0;
+    margin-top: 62px;
+}
+
+.game-instructions h3{
+    color:#00f7ff;
+    font-size:1.5rem;
+    margin-bottom:20px;
+    text-shadow:0 0 10px #00f7ff;
+    margin-top:0;
+}
+
+.instructions-grid{
+    display:flex;
+    flex-direction:column;
+    gap:15px;
+}
+
+.instruction-item{
+    background:rgba(0,0,0,0.3);
+    border:1px solid rgba(0,247,255,0.3);
+    border-radius:10px;
+    padding:15px;
+    text-align:center;
+}
+
+.instruction-item .control{
+    display:block;
+    color:#00f7ff;
+    font-weight:bold;
+    font-size:0.95rem;
+    margin-bottom:8px;
+    text-shadow:0 0 5px #00f7ff;
+}
+
+.instruction-item p{
+    font-size:0.9rem;
+    color:#ccc;
+    line-height:1.5;
+    margin:0;
+}
+
+.game-wrapper{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    margin-top:0;
+}
+
+#gameCanvas{
+    width:100%;
+    max-width:420px;
+    height:auto;
+    display:block;
+    margin:auto;
+
+    border:3px solid #00f7ff;
+    border-radius:20px;
+
+    background:#0d1229;
+
+    box-shadow:
+      0 0 20px rgba(0,247,255,0.4),
+      0 0 60px rgba(0,247,255,0.2);
+}
+
+/* Score animation - pulses when row is cleared */
+@keyframes score-pop {
+    0% { transform: scale(1); color: #fff; }
+    50% { transform: scale(1.3); color: #00ff00; text-shadow: 0 0 15px rgba(0,255,0,0.8); }
+    100% { transform: scale(1); color: #fff; text-shadow: none; }
+}
+
+#score.score-pop {
+    animation: score-pop 0.6s ease-out;
+    font-weight: 800;
+}
+
+footer{
+    text-align:center;
+    padding:40px;
+    background:#02030a;
+}
+
+/* ORDERING SYSTEM STYLES */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 2000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.9);
+    overflow: auto;
+}
+
+.modal.show {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background: linear-gradient(135deg, #0d1229 0%, #1a1f3a 100%);
+    border: 2px solid #00f7ff;
+    border-radius: 20px;
+    padding: 30px;
+    width: 95%;
+    max-width: 1000px;
+    max-height: 90vh;
+    overflow-y: auto;
+    position: relative;
+    box-shadow: 0 0 50px #00f7ff;
+}
+
+.modal-content h2 {
+    color: #00f7ff;
+    text-align: center;
+    margin-bottom: 30px;
+    font-size: 2.5rem;
+    text-shadow: 0 0 10px #00f7ff;
+}
+
+.close-btn {
+    position: absolute;
+    right: 20px;
+    top: 20px;
+    font-size: 2rem;
+    font-weight: bold;
+    color: #00f7ff;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.close-btn:hover {
+    color: white;
+    transform: scale(1.2);
+}
+
+.modal-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+}
+
+.menu-items-list {
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(0, 247, 255, 0.3);
+    border-radius: 15px;
+    padding: 20px;
+    max-height: 500px;
+    overflow-y: auto;
+}
+
+.menu-items-list h3 {
+    color: #00f7ff;
+    margin-bottom: 15px;
+    font-size: 1.3rem;
+}
+
+.menu-item {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.menu-item:hover {
+    background: rgba(0, 247, 255, 0.1);
+    box-shadow: 0 0 10px #00f7ff;
+    transform: translateX(5px);
+}
+
+.menu-item-name {
+    font-weight: bold;
+    color: #00f7ff;
+    margin-bottom: 5px;
+}
+
+.menu-item-price {
+    color: #00f7ff;
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+.menu-item-desc {
+    color: #aaa;
+    font-size: 0.85rem;
+    margin-top: 5px;
+}
+
+.cart-section {
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(0, 247, 255, 0.3);
+    border-radius: 15px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+.cart-section h3 {
+    color: #00f7ff;
+    margin-bottom: 15px;
+    font-size: 1.3rem;
+}
+
+.cart-items {
+    flex: 1;
+    max-height: 300px;
+    overflow-y: auto;
+    margin-bottom: 15px;
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 10px;
+    padding: 10px;
+}
+
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    padding: 10px;
+    margin-bottom: 8px;
+    color: white;
+}
+
+.cart-item-info {
+    flex: 1;
+}
+
+.cart-item-name {
+    font-weight: bold;
+    color: #00f7ff;
+}
+
+.cart-item-qty {
+    color: #aaa;
+    font-size: 0.9rem;
+}
+
+.cart-item-price {
+    color: #00f7ff;
+    margin-right: 10px;
+    min-width: 60px;
+    text-align: right;
+}
+
+.remove-item-btn {
+    background: #ff4444;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    padding: 5px 10px;
+    cursor: pointer;
+    transition: 0.3s;
+    font-size: 0.85rem;
+}
+
+.remove-item-btn:hover {
+    background: #ff2222;
+}
+
+.cart-summary {
+    background: rgba(0, 247, 255, 0.1);
+    border: 1px solid #00f7ff;
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 15px;
+    color: white;
+}
+
+.cart-summary div {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    color: #00f7ff;
+}
+
+.cart-summary .total {
+    font-size: 1.3rem;
+    color: #00ff00;
+    border-top: 1px solid #00f7ff;
+    padding-top: 10px;
+    margin-top: 10px;
+}
+
+.checkout-btn {
+    background: linear-gradient(135deg, #00f7ff 0%, #00ccff 100%);
+    color: black;
+    padding: 15px 30px;
+    border: none;
+    border-radius: 10px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+    margin-bottom: 10px;
+    width: 100%;
+}
+
+.checkout-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px #00f7ff;
+}
+
+.clear-btn {
+    background: #ff4444;
+    color: white;
+    padding: 12px 30px;
+    border: none;
+    border-radius: 10px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+    width: 100%;
+}
+
+.clear-btn:hover {
+    background: #ff2222;
+    transform: scale(1.05);
+}
+
+.order-button-container {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    z-index: 999;
+}
+
+.order-system-btn {
+    background: linear-gradient(135deg, #00f7ff 0%, #00ccff 100%);
+    color: black;
+    padding: 15px 25px;
+    border: none;
+    border-radius: 50px;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: 0.3s;
+    box-shadow: 0 0 30px #00f7ff;
+}
+
+.order-system-btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 50px #00f7ff;
+}
+
+@media (max-width: 768px) {
+    .modal-container {
+        grid-template-columns: 1fr;
+    }
+
+    .modal-content {
+        width: 98%;
+        padding: 20px;
+    }
+
+    .menu-items-list, .cart-section {
+        max-height: 400px;
+    }
+}
+
+.about-container{
+    grid-template-columns:1fr;
+}
+
+nav{
+    flex-direction:column;
+    gap:20px;
+}
+
+}

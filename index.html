@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LuxeBite</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <nav>
+    <h1 class="logo">Luxe<span>Bite</span></h1>
+
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#game">Game</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section class="hero" id="home">
+  <div class="overlay"></div>
+
+  <div class="hero-content">
+    <h2>THE FUTURE OF BURGERS</h2>
+    <p>
+      Neon lights. Premium ingredients. Next-level flavor.
+      LuxeBite transforms fast food into a cyberpunk dining experience.
+    </p>
+
+    <button onclick="scrollToMenu()">Explore Menu</button>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="about-container">
+    <div>
+      <h2>WHY WE STAND OUT</h2>
+      <p>
+        LuxeBite combines premium wagyu burgers, handcrafted sauces,
+        futuristic interior aesthetics, and immersive entertainment.
+        Every bite is designed to feel luxurious and unforgettable.
+      </p>
+    </div>
+
+    <div>
+      <h2>OUR HISTORY</h2>
+      <p>
+        Founded in 2026, LuxeBite started as a small food laboratory
+        experimenting with gourmet street food and evolved into a futuristic
+        dining destination loved by gamers and food lovers.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="best-seller">
+  <h2>BEST SELLERS</h2>
+
+  <div class="best-grid">
+    <div class="best-card">
+      <h3>Neon Inferno Burger</h3>
+      <p>Double wagyu beef with spicy lava sauce and cheddar explosion.</p>
+    </div>
+
+    <div class="best-card">
+      <h3>Cyber Fries</h3>
+      <p>Crispy fries topped with cheese rain and bacon bits.</p>
+    </div>
+
+    <div class="best-card">
+      <h3>Quantum Shake</h3>
+      <p>Vanilla milkshake with glowing blueberry syrup.</p>
+    </div>
+  </div>
+</section>
+
+<section class="menu" id="menu">
+  <h2>OUR MENU</h2>
+
+  <div class="menu-grid">
+
+    <div class="card">
+      <h3>Neon Inferno Burger</h3>
+      <p>Explosive spicy burger loaded with jalapeños and lava sauce.</p>
+      <span>₱299</span>
+    </div>
+
+    <div class="card">
+      <h3>Galaxy Cheeseburger</h3>
+      <p>Classic premium cheeseburger with Luxe signature sauce.</p>
+      <span>₱249</span>
+    </div>
+
+    <div class="card">
+      <h3>Cyber Fries</h3>
+      <p>Golden fries with cheese overload and bacon dust.</p>
+      <span>₱149</span>
+    </div>
+
+    <div class="card">
+      <h3>Wagyu Blast Burger</h3>
+      <p>Japanese wagyu beef with truffle aioli and caramelized onions.</p>
+      <span>₱399</span>
+    </div>
+
+    <div class="card">
+      <h3>Quantum Shake</h3>
+      <p>Creamy futuristic shake with berry fusion flavors.</p>
+      <span>₱169</span>
+    </div>
+
+    <div class="card">
+      <h3>Astro Nuggets</h3>
+      <p>Crunchy chicken nuggets paired with cosmic BBQ sauce.</p>
+      <span>₱189</span>
+    </div>
+
+    <div class="card">
+      <h3>Midnight Steak Bowl</h3>
+      <p>Rice bowl topped with grilled steak strips and garlic butter.</p>
+      <span>₱359</span>
+    </div>
+
+    <div class="card">
+      <h3>Electric Chicken Burger</h3>
+      <p>Crispy chicken fillet with spicy honey glaze.</p>
+      <span>₱269</span>
+    </div>
+
+    <div class="card">
+      <h3>Plasma Pizza Slice</h3>
+      <p>Cheesy pepperoni pizza with rich tomato fusion sauce.</p>
+      <span>₱199</span>
+    </div>
+
+    <div class="card">
+      <h3>Dark Matter Sundae</h3>
+      <p>Chocolate overload sundae with crushed cookies.</p>
+      <span>₱139</span>
+    </div>
+
+  </div>
+</section>
+
+<section class="game-section" id="game">
+  <h2>🍔 BURGER TETRIS 🧱</h2>
+
+  <p>
+    Stack falling ingredient blocks to build burger layers!
+    Clear complete rows and earn bonus points!
+  </p>
+
+  <div class="game-container">
+    <div class="game-instructions">
+      <h3>HOW TO PLAY</h3>
+      <div class="instructions-grid">
+        <div class="instruction-item">
+          <span class="control">← → ARROW KEYS</span>
+          <p>Move left and right</p>
+        </div>
+        <div class="instruction-item">
+          <span class="control">↑ ARROW UP</span>
+          <p>Rotate piece</p>
+        </div>
+        <div class="instruction-item">
+          <span class="control">↓ ARROW DOWN</span>
+          <p>Move faster</p>
+        </div>
+        <div class="instruction-item">
+          <span class="control">GOAL</span>
+          <p>Clear complete rows for bonus points!</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="game-wrapper">
+      <div class="game-ui">
+        <div>Score: <span id="score">0</span></div>
+      </div>
+
+      <canvas id="gameCanvas"></canvas>
+
+      <button id="startBtn">START GAME</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <h2>LuxeBite</h2>
+  <p>Eat Beyond Reality.</p>
+</footer>
+
+<!-- ORDERING SYSTEM MODAL -->
+<div id="orderModal" class="modal">
+  <div class="modal-content">
+    <span class="close-btn" onclick="closeOrderModal()">&times;</span>
+    <h2>ORDER SYSTEM</h2>
+    
+    <div class="modal-container">
+      <div class="menu-items-list">
+        <h3>Available Items</h3>
+        <div id="menuItemsList"></div>
+      </div>
+
+      <div class="cart-section">
+        <h3>Your Cart</h3>
+        <div id="cartItems" class="cart-items"></div>
+        <div class="cart-summary">
+          <div><strong>Subtotal: ₱<span id="subtotal">0</span></strong></div>
+          <div><strong>Tax (12%): ₱<span id="tax">0</span></strong></div>
+          <div class="total"><strong>TOTAL: ₱<span id="total">0</span></strong></div>
+        </div>
+        <button class="checkout-btn" onclick="checkout()">PLACE ORDER</button>
+        <button class="clear-btn" onclick="clearCart()">CLEAR CART</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ORDER BUTTON IN MENU SECTION -->
+<div class="order-button-container">
+  <button class="order-system-btn" onclick="openOrderModal()">🛒 OPEN ORDER SYSTEM</button>
+</div>
+
+<script src="script.js"></script>
+<script src="game.js"></script>
+
+</body>
+</html>
