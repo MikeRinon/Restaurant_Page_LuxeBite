@@ -143,6 +143,8 @@ button:hover{
     border-radius:20px;
     padding:30px;
     transition:0.3s;
+    display: flex;
+    flex-direction: column;
 }
 
 .best-card:hover,
@@ -169,11 +171,15 @@ button:hover{
 
 .card-img {
     width: 100%;
-    height: 180px;
+    height: 160px;
     object-fit: cover;
     border-radius: 12px;
     margin-bottom: 14px;
     display: block;
+}
+
+.best-card .card-img {
+    height: 200px;
 }
 
 .game-section{
