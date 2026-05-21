@@ -1,4 +1,3 @@
-
 //     BURGER TETRIS - LUXEBITE EDITION    //
 
 var Page = {  

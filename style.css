@@ -167,6 +167,15 @@ button:hover{
     font-weight:bold;
 }
 
+.card-img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin-bottom: 14px;
+    display: block;
+}
+
 .game-section{
     text-align:center;
     display:flex;
